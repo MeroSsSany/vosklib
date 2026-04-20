@@ -54,20 +54,20 @@ public void onPartialSpeech(VoskVoiceEvent.Partial event) {
 
 ### 2. Controlling the State
 
-You can request VoskLib to start or stop listening by posting a `VoskChangeRecognitionState` event.
-
 ```java
-// Start Literal Mode (General Dictation)
-MinecraftForge.EVENT_BUS.post(new VoskChangeRecognitionState(true));
-
-// Start Grammar Mode (High Accuracy for specific words)
-String[] spells = {"ignite", "freeze", "thunder", "heal"};
-MinecraftForge.EVENT_BUS.post(new VoskChangeRecognitionState(true, spells));
-
-// Stop Listening
-MinecraftForge.EVENT_BUS.post(new VoskChangeRecognitionState(false));
-
+// For literal mode:
+VoskManager.createRecognition(); 
+        
+// For grammar mode:
+VoskManager.createRecognition(new String[]{"fireball"});
+        
+// Start listening
+VoskManager.startListening();
+        
+// Stop listening
+VoskManager.stopListening();
 ```
+You can call `VoskManager.startListening()` anywhere and anytime (excluding during initialization).
 
 ---
 
@@ -78,7 +78,7 @@ MinecraftForge.EVENT_BUS.post(new VoskChangeRecognitionState(false));
 
 ## 👋 Contribution
 
-We welcome contributions\! As a project in early development, all contributions are valuable, from code implementation to bug reporting.
+We welcome contributions\! All contributions are valuable, from code implementation to bug reporting.
 
 ### How to Contribute
 
